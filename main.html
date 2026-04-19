@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>48. Advanced Password Generator</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; background: #222; color: white; }
+    .password { font-size: 28px; background: #333; padding: 20px; border-radius: 12px; margin: 20px auto; max-width: 500px; word-break: break-all; }
+    button { padding: 12px 25px; margin: 10px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Parol Generator</h1>
+  <div class="password" id="password">********</div>
+  
+  <div>
+    <label><input type="checkbox" id="upper" checked> Katta harflar</label><br>
+    <label><input type="checkbox" id="lower" checked> Kichik harflar</label><br>
+    <label><input type="checkbox" id="numbers" checked> Raqamlar</label><br>
+    <label><input type="checkbox" id="symbols" checked> Belgilar</label>
+  </div>
+  
+  <button onclick="generatePassword()">Yangi Parol</button>
+  <button onclick="copyPassword()">Nusxa olish</button>
+
+  <script>
+    function generatePassword() {
+      const length = 16;
+      let chars = '';
+      if (document.getElementById('upper').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (document.getElementById('lower').checked) chars += 'abcdefghijklmnopqrstuvwxyz';
+      if (document.getElementById('numbers').checked) chars += '0123456789';
+      if (document.getElementById('symbols').checked) chars += '!@#$%^&*()_+';
+
+      let password = '';
+      for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById('password').textContent = password;
+    }
+
+    function copyPassword() {
+      const pass = document.getElementById('password').textContent;
+      if (pass === '********') return alert("Avval parol yarating!");
+      navigator.clipboard.writeText(pass).then(() => alert("Parol nusxa olindi!"));
+    }
+
+    generatePassword();
+  </script>
+</body>
+</html>
